@@ -23,6 +23,7 @@ library(tesseract)
 ## Packages for LLM ----
 library(ellmer)
 library(ollamar)
+library(ragnar)
 
 
 ## Packages for Google integration and authentication ----

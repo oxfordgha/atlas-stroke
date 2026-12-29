@@ -5,14 +5,17 @@
 
 <!-- badges: start -->
 
+[![Project Status: WIP – Initial development is in progress, but there
+has not yet been a stable, usable release suitable for the
+public.](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
 <!-- badges: end -->
 
 This repository is a
-[`docker`](https://www.docker.com/get-started)-containerised,
 [`{targets}`](https://docs.ropensci.org/targets/)-based,
-[`{renv}`](https://rstudio.github.io/renv/articles/renv.html)-enabled
-[`R`](https://cran.r-project.org/) workflow for the ATLAS Stroke
-Project. The project aims to map the evidence gaps on modifiable risk
+[`{renv}`](https://rstudio.github.io/renv/articles/renv.html)-enabled,
+and large language model (LLM)-assisted
+[`R`](https://cran.r-project.org/) workflow for the **ATLAS Stroke
+Project**. The project aims to map the evidence gaps on modifiable risk
 factors for stroke in middle and low income countries. This is part of
 the **A**dvancing **T**hematic Research **L**andscapes **AS**sessment in
 Global Health (ATLAS) initiative
@@ -128,4 +131,16 @@ project is being initiated for the first time by a user.
 The current workflow has the following steps:
 
 ``` mermaid
+graph LR
+  style Graph fill:#FFFFFF00,stroke:#000000;
+  subgraph Graph
+    direction LR
+    xff225d9720360a58(["excluded_file"]):::skipped --> xb997a7162f2c0a59(["covidence_data"]):::completed
+    x4257e11b8e295cde(["included_file"]):::skipped --> xb997a7162f2c0a59(["covidence_data"]):::completed
+    x5656009fbe00b622(["irrelevant_file"]):::skipped --> xb997a7162f2c0a59(["covidence_data"]):::completed
+    xba597cd142706396(["local_gemma_model"]):::skipped --> xbdacf1efe57d11ba(["gemma_extractor"]):::skipped
+    x1ceea21f0ee62b12(["primary_screening_prompt"]):::completed --> xbdacf1efe57d11ba(["gemma_extractor"]):::skipped
+    x6390f6fe62a59357(["format_to_markdown_prompt"]):::completed
+    x1a53107f15848636(["local_gemma_embedding_model"]):::skipped
+  end
 ```
