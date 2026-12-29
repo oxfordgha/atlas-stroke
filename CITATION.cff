@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use the code, written text, or data in this repository, please cite it using these metadata:"
+authors:
+  - family-names: Cong Tran
+    given-names: Minh
+    orcid: https://orcid.org/0000-0003-2622-1365
+  - family-names: Moldokmatova
+    given-names: Ainura
+    orcid: https://orcid.org/0000-0002-3006-3737
+  - family-names: Adamu
+    given-names: Aishatu
+    orcid: https://orcid.org/0000-0002-6330-1033
+  - family-names: Wattanasri
+    given-names: Parinda
+  - family-names: Tinn
+    given-names: Chit Su
+    orcid: https://orcid.org/0000-0001-9149-2888
+  - family-names: Qorina
+    given-names: Fona
+    orcid: https://orcid.org/0009-0006-4287-383X
+  - family-names: Guevarra
+    given-names: Ernest
+    orcid: https://orcid.org/0000-0002-4887-4415
+  - family-names: Ariana
+    given-names: Proochista
+    orcid: https://orcid.org/0000-0002-0154-2237
+contact:
+  - family-names: Guevarra
+    given-names: Ernest
+    email: ernest@guevarra.io
+    affiliation: "University of Oxford"
+title: "atlas-stroke: Mapping the Evidence Gaps on Modifiable Risk Factors for Stroke in Middle and Low Income Countries (ATLAS Stroke Project)"
+repository-code: https://github.com/oxfordgha/atlas-stroke
+license: GPL-3.0-or-later
+date-released: 2026-12-30
+version: 0.0.0.9000
