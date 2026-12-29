@@ -4,6 +4,9 @@
 .Ruserdata
 
 _targets
-docs
 
 README.html
+
+data-raw/covidence/*.csv
+data-raw/covidence/*.ris
+data-raw/*.docx

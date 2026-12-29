@@ -10,8 +10,20 @@ llm_screen_articles <- function(reviewer, query, type) {
 
   out |>
     dplyr::mutate(
-      uid = stringr::str_extract(string = query, pattern = "[A-Z]{2}[0-9]{6}"),
-      .before = age_context
+      covidence_key = stringr::str_extract(string = query, pattern = "#[0-9]{1,}"),
+      .before = population
+    ) |>
+    tidyr::unnest_wider(
+      col = c(population, concept, outcomes, study_type), names_sep = "_"
+    ) |>
+    dplyr::mutate(
+      dplyr::across(
+        .cols = dplyr::ends_with("context"),
+        .fns = function(x) {
+          lapply(X = x[[1]], FUN = paste, collapse = "; ") |>
+            unlist()
+        }
+      )
     )
 }
 
