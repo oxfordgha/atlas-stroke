@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# Mapping the Evidence Gaps on Modifiable Risk Factors for Stroke in Middle and Low Income Countries (ATLAS Stroke Project)
+# Mapping the Evidence Gaps on Modifiable Risk Factors for Stroke in Middle and Low Income Countries (ATLAS Stroke Project) <img src="https://github.com/oxfordgha/oxgha-images/blob/main/oxgha/atlas-stroke_hex.png?raw=true" width="200" align="right" />
 
 <!-- badges: start -->
 
