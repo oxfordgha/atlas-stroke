@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# Mapping the Evidence Gaps on Modifiable Risk Factors for Stroke in Middle and Low Income Countries (ATLAS Stroke Project) <img src="https://github.com/oxfordgha/oxgha-images/blob/main/oxgha/atlas-stroke_hex.png?raw=true" width="200" align="right" />
+# Mapping the Evidence Gaps on Modifiable Risk Factors for Stroke in Middle and Low Income Countries (ATLAS-Stroke) <img src="https://github.com/oxfordgha/oxgha-images/blob/main/oxgha/atlas-stroke_hex.png?raw=true" width="200" align="right" />
 
 <!-- badges: start -->
 
@@ -23,11 +23,9 @@ This repository is a
 [`{targets}`](https://docs.ropensci.org/targets/)-based,
 [`{renv}`](https://rstudio.github.io/renv/articles/renv.html)-enabled,
 and large language model (LLM)-assisted
-[`R`](https://cran.r-project.org/) workflow for the **ATLAS Stroke
-Project**. The project aims to map the evidence gaps on modifiable risk
-factors for stroke in middle and low income countries. This is part of
-the **A**dvancing **T**hematic Research **L**andscapes **AS**sessment in
-Global Health (ATLAS) initiative
+[`R`](https://cran.r-project.org/) workflow for the **ATLAS-Stroke**
+Project. The project aims to map the evidence gaps on modifiable risk
+factors for stroke in middle and low income countries.
 
 ## About the Project
 
@@ -35,7 +33,7 @@ The burden of stroke is among the top five causes of mortality and
 morbidity in middle and low income countries, and this burden is
 growing, yet evidence on contributing causes and the efficacy of
 interventions appears to be disproportionately generated in high-income
-countries for discrete population groups. The **ATLAS Stroke** research
+countries for discrete population groups. The **ATLAS-Stroke** research
 project aims to map existing evidence on stroke globally and identify
 gaps in knowledge on modifiable risk factors in middle and low income
 countries. This research project is part of the **A**dvancing
@@ -91,7 +89,8 @@ The project repository is structured as follows:
 - slides/ contains literate code for R Markdown and/or Quarto slides
   rendered in the workflow.
 
-- tests/ contains test code for testing the workflow’s LLM outputs.
+- tests/ contains testing scripts for testing the workflow’s LLM
+  outputs.
 
 - `.Rprofile` file is a project R profile generated when initiating
   `renv` for the first time. This file is run automatically every time R
@@ -175,7 +174,8 @@ For this project, we used a **Mac Studio M3 Ultra with a 32-core CPU,
 
 The project manages the bibliographic records of the included
 studies/papers used for the review with
-[Zotero](https://www.zotero.org/). A specific \[Zotero Web Library\] has
+[Zotero](https://www.zotero.org/). A specific [Zotero Web
+Library](https://www.zotero.org/groups/6562464/atlas-stroke/library) has
 been created for this purpose that is available for the general public
 to view but only accessible to group members and collaborators to edit,
 add to, and download full text versions of the study from. If you are a
@@ -183,7 +183,7 @@ member of the research team or you are a recognised outside
 collaborator, please [create a Zotero
 account](https://www.zotero.org/user/register) (a free account will do)
 then contact the research team directly or via the [project’s
-discussions board](https://github.com/orgs/oxfordgha/discussions/2) to
+discussions board](https://github.com/orgs/oxfordgha/discussions/3) to
 request access making sure to provide them with your Zotero username.
 You should then [create a Zotero API
 key](https://www.zotero.org/settings/keys/new) and set it in your
