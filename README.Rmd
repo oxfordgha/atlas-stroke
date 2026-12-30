@@ -83,29 +83,52 @@ altas-stroke
 
 This project requires the following system dependencies:
 
-* `poppler`
+#### `quarto`
 
-This project depends on the [`{pdftools}`](https://docs.ropensci.org/pdftools/) package which requires the [`poppler`](https://poppler.freedesktop.org/) PDF rendering library to be installed first. For macOS and Windows users, installation of `{pdftools}` via the binary packages available from CRAN will deal with this requirement automatically. However, for Linux users, the `poppler` library will need to be installed first in order to be able to install `{pdftools}` from source. Installation of the `poppler` library for Linux is described [here](https://docs.ropensci.org/pdftools/#installation).
+This project uses v1.11.10 of [`quarto`](https://quarto.org/) open-source scientific and technical publishing system. Instructions on how to download and install `quarto` can be found [here](https://quarto.org/docs/get-started/).
 
-* `quarto`
+#### `DuckDB`
 
-This project uses v1.9.38 of [`quarto`](https://quarto.org/) open-source scientific and technical publishing system. Instructions on how to download and install `quarto` can be found [here](https://quarto.org/docs/get-started/).
+This project depends on the [`{ragnar}`](https://ragnar.tidyverse.org/index.html) package which requires `DuckDB`, a free, open-source, in-process relational database management system designed specifically for fast analytical query workloads using a columnar-vectorized execution engine. With zero external dependencies and broad portability across major operating systems, programming languages, and web browsers, it provides rich SQL support, ACID transactional guarantees, and seamless integration for interactive data analysis. When installing `{ragnar}`, the R package [`{duckdb}`](https://github.com/duckdb/duckdb-r) which provides R bindings to `DuckDB`, is also installed which in turn installs `DuckDB` into the system. This is the most reliable way to get `DuckDB` installed in the context of use with the R ecosystem.
 
-* `ollama`
+#### `ollama`
 
 This project uses [`ollama`](https://ollama.com/) to serve open large language models locally. Instructions on how to download and install `ollama` can be found [here](https://ollama.com/download). This project specifically uses the following open source models available via `ollama`:
 
-**Model Name**    | **RAM size** | **Context Window**
-:-----------------|-------------:|-------------------:
-`gemma4:31b`      | 20GB         | 256,000 tokens
-`deepseek-r1:70b` | 43GB         | 128,000 tokens
-`qwen3.5:122b`    | 81GB         | 256,000 tokens
-`gpt-oss:120b`    | 65GB         | 128,000 tokens
-`llama4:16x17b`   | 67GB         | 10,000,000 tokens
- 
-Once `ollama` is installed, pull the mentioned models above into your local machine. Please note the required random access memory (RAM) sizes for each of these models and ensure that the machine you are using has enough RAM to fit these models.
+**Model Name**          | **RAM size** | **Context Window** | **Capabilities**
+:-----------------------|-------------:|-------------------:| :--------------- 
+`gemma4:31b`            | 20.0GB       | 256,000 tokens     | vision, audio, thinking, tools
+`embeddinggemma-2:740m` |  1.3GB       | 256,000 tokens     | vision, embedding, audio
 
-For this project, the team used a **Mac Studio M3 Ultra with a 32-core CPU, 80-core GPU, and a 512GB RAM**.
+The `gemma4:31b` model is used for *optical character recognition (OCR)* to extract text from scanned studies/papers, for Markdown formatting of extracted text, and for orchestrating retrieval and processing of text relevant and appropriate to the topics being explored by this review. The `embeddinggemma-2:740m` model is used for text embedding in support of retrieval-augmented generation (RAG) processes used in thematic analysis.
+
+Once `ollama` is installed, pull `gemma4:31b` and `embeddinggemma-2:740m` models into your local machine. Please note the required random access memory (RAM) size and ensure that the machine you are using has enough RAM to fit both models. The current workflow assumes that both models are available in the local machine being used. The machine also needs to have a GPU with adequate VRAM.
+
+For this project, we used a **Mac Studio M3 Ultra with a 32-core CPU, 80-core GPU, and a 512GB RAM**.
+
+### Environment variables
+
+#### Zotero API key
+
+The project manages the bibliographic records of the included studies/papers used for the review with [Zotero](https://www.zotero.org/). A specific [Zotero Web Library] has been created for this purpose that is available for the general public to view but only accessible to group members and collaborators to edit, add to, and download full text versions of the study from. If you are a member of the research team or you are a recognised outside collaborator, please [create a Zotero account](https://www.zotero.org/user/register) (a free account will do) then contact the research team directly or via the [project's discussions board](https://github.com/orgs/oxfordgha/discussions/2) to request access making sure to provide them with your Zotero username. You should then [create a Zotero API key](https://www.zotero.org/settings/keys/new) and set it in your current environment as follows:
+
+```R
+Sys.setenv(ZOTERO_API_KEY="YOUR_ZOTERO_API_KEY")
+```
+
+or add it to your `.Renviron` file.
+
+<!-- These limitations were set for two reasons. First, we wanted to ensure that inclusion of further papers/studies to the review is first fully vetted by the research team. Second, we wanted to make sure that access to the full text papers that are not Open Access is limited to those that have appropriate permissions to obtain them themselves. If you are a member of the research team or you are a recognised outside collaborator, please contact the research team directly or via the [project's discussions board](https://github.com/orgs/oxfordgha/discussions/2) to request access. -->
+
+#### Ollama base url
+
+The project uses open source large language models ([see above](#ollama)) served through a private local network. Research team members and recognised outside collaborators would need access to the private local network in order to be access the LLM server. Request access by contacting the research team directly or via the [project's discussions board](https://github.com/orgs/oxfordgha/discussions/3). Once you have the appropriate permissions, you will need to set the environment variable for the base URL of the LLM server as follows:
+
+```R
+Sys.setenv(OLLAMA_BASE_URL="THE_OLLAMA_BASE_URL_HERE")
+```
+
+If you are using your own machine ([see above for details](#ollama)), then you don't need to set this environment variable if your using the same machine with the LLM to run this workflow.
 
 ### R version
 

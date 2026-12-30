@@ -8,6 +8,15 @@
 [![Project Status: WIP – Initial development is in progress, but there
 has not yet been a stable, usable release suitable for the
 public.](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
+[![version](https://img.shields.io/badge/version-v0.0.0.9000-orange)](https://github.com/oxfordgha/atlas-prism/releases/tag/v0.0.0.9000)
+[![License for
+code](https://img.shields.io/badge/license_for_code-GPL3.0-blue)](https://opensource.org/licenses/gpl-3.0.html)
+[![License for written
+text](https://img.shields.io/badge/license_for_writing-CC_BY_4.0-blue)](https://creativecommons.org/licenses/by/4.0/)
+[![License for
+data](https://img.shields.io/badge/license_for_data-CC0-blue)](https://creativecommons.org/public-domain/cc0/)
+[![data ingest
+workflow](https://github.com/oxfordgha/atlas-stroke/actions/workflows/data-ingest-workflow.yml/badge.svg)](https://github.com/oxfordgha/atlas-stroke/actions/workflows/data-ingest-workflow.yml)
 <!-- badges: end -->
 
 This repository is a
@@ -102,9 +111,114 @@ The project repository is structured as follows:
 
 ## Reproducibility
 
+### System dependencies
+
+This project requires the following system dependencies:
+
+#### `quarto`
+
+This project uses v1.11.10 of [`quarto`](https://quarto.org/)
+open-source scientific and technical publishing system. Instructions on
+how to download and install `quarto` can be found
+[here](https://quarto.org/docs/get-started/).
+
+#### `DuckDB`
+
+This project depends on the
+[`{ragnar}`](https://ragnar.tidyverse.org/index.html) package which
+requires `DuckDB`, a free, open-source, in-process relational database
+management system designed specifically for fast analytical query
+workloads using a columnar-vectorized execution engine. With zero
+external dependencies and broad portability across major operating
+systems, programming languages, and web browsers, it provides rich SQL
+support, ACID transactional guarantees, and seamless integration for
+interactive data analysis. When installing `{ragnar}`, the R package
+[`{duckdb}`](https://github.com/duckdb/duckdb-r) which provides R
+bindings to `DuckDB`, is also installed which in turn installs `DuckDB`
+into the system. This is the most reliable way to get `DuckDB` installed
+in the context of use with the R ecosystem.
+
+#### `ollama`
+
+This project uses [`ollama`](https://ollama.com/) to serve open large
+language models locally. Instructions on how to download and install
+`ollama` can be found [here](https://ollama.com/download). This project
+specifically uses the following open source models available via
+`ollama`:
+
+| **Model Name** | **RAM size** | **Context Window** | **Capabilities** |
+|:---|---:|---:|:---|
+| `gemma4:31b` | 20.0GB | 256,000 tokens | vision, audio, thinking, tools |
+| `embeddinggemma-2:740m` | 1.3GB | 256,000 tokens | vision, embedding, audio |
+
+The `gemma4:31b` model is used for *optical character recognition (OCR)*
+to extract text from scanned studies/papers, for Markdown formatting of
+extracted text, and for orchestrating retrieval and processing of text
+relevant and appropriate to the topics being explored by this review.
+The `embeddinggemma-2:740m` model is used for text embedding in support
+of retrieval-augmented generation (RAG) processes used in thematic
+analysis.
+
+Once `ollama` is installed, pull `gemma4:31b` and
+`embeddinggemma-2:740m` models into your local machine. Please note the
+required random access memory (RAM) size and ensure that the machine you
+are using has enough RAM to fit both models. The current workflow
+assumes that both models are available in the local machine being used.
+The machine also needs to have a GPU with adequate VRAM.
+
+For this project, we used a **Mac Studio M3 Ultra with a 32-core CPU,
+80-core GPU, and a 512GB RAM**.
+
+### Environment variables
+
+#### Zotero API key
+
+The project manages the bibliographic records of the included
+studies/papers used for the review with
+[Zotero](https://www.zotero.org/). A specific \[Zotero Web Library\] has
+been created for this purpose that is available for the general public
+to view but only accessible to group members and collaborators to edit,
+add to, and download full text versions of the study from. If you are a
+member of the research team or you are a recognised outside
+collaborator, please [create a Zotero
+account](https://www.zotero.org/user/register) (a free account will do)
+then contact the research team directly or via the [project’s
+discussions board](https://github.com/orgs/oxfordgha/discussions/2) to
+request access making sure to provide them with your Zotero username.
+You should then [create a Zotero API
+key](https://www.zotero.org/settings/keys/new) and set it in your
+current environment as follows:
+
+``` r
+Sys.setenv(ZOTERO_API_KEY="YOUR_ZOTERO_API_KEY")
+```
+
+or add it to your `.Renviron` file.
+
+<!-- These limitations were set for two reasons. First, we wanted to ensure that inclusion of further papers/studies to the review is first fully vetted by the research team. Second, we wanted to make sure that access to the full text papers that are not Open Access is limited to those that have appropriate permissions to obtain them themselves. If you are a member of the research team or you are a recognised outside collaborator, please contact the research team directly or via the [project's discussions board](https://github.com/orgs/oxfordgha/discussions/2) to request access. -->
+
+#### Ollama base url
+
+The project uses open source large language models ([see
+above](#ollama)) served through a private local network. Research team
+members and recognised outside collaborators would need access to the
+private local network in order to be access the LLM server. Request
+access by contacting the research team directly or via the [project’s
+discussions board](https://github.com/orgs/oxfordgha/discussions/3).
+Once you have the appropriate permissions, you will need to set the
+environment variable for the base URL of the LLM server as follows:
+
+``` r
+Sys.setenv(OLLAMA_BASE_URL="THE_OLLAMA_BASE_URL_HERE")
+```
+
+If you are using your own machine ([see above for details](#ollama)),
+then you don’t need to set this environment variable if your using the
+same machine with the LLM to run this workflow.
+
 ### R version
 
-This project is built using `R 4.6.1`. To manage R versions, it is
+This project is built using `R 4.6.2`. To manage R versions, it is
 recommended to use [`rig`](https://github.com/r-lib/rig) - an R
 installation manager - to be able to install multiple versions of R and
 switch between them as needed.
@@ -135,12 +249,79 @@ graph LR
   style Graph fill:#FFFFFF00,stroke:#000000;
   subgraph Graph
     direction LR
-    xff225d9720360a58(["excluded_file"]):::skipped --> xb997a7162f2c0a59(["covidence_data"]):::completed
-    x4257e11b8e295cde(["included_file"]):::skipped --> xb997a7162f2c0a59(["covidence_data"]):::completed
-    x5656009fbe00b622(["irrelevant_file"]):::skipped --> xb997a7162f2c0a59(["covidence_data"]):::completed
-    xba597cd142706396(["local_gemma_model"]):::skipped --> xbdacf1efe57d11ba(["gemma_extractor"]):::skipped
-    x1ceea21f0ee62b12(["primary_screening_prompt"]):::completed --> xbdacf1efe57d11ba(["gemma_extractor"]):::skipped
-    x6390f6fe62a59357(["format_to_markdown_prompt"]):::completed
+    xc881b09182e4e5cb(["zotero_metadata"]):::skipped --> xfcab01b5b41dbe74(["covidence_key"]):::skipped
+    xd4efd4b657cc2949(["covidence_metadata_raw"]):::skipped --> xa124bafc59b5df01(["covidence_metadata"]):::skipped
+    x475ab05fe8c22777(["covidence_excluded_file"]):::skipped --> xd4efd4b657cc2949(["covidence_metadata_raw"]):::skipped
+    xebd783c2cc8cab51(["covidence_included_file"]):::skipped --> xd4efd4b657cc2949(["covidence_metadata_raw"]):::skipped
+    xd8c6284f46f2b1d3(["covidence_irrelevant_file"]):::skipped --> xd4efd4b657cc2949(["covidence_metadata_raw"]):::skipped
+    x9329ec468cc0b3fc(["prompt_primary_screening"]):::skipped --> xeb04618c59839428(["gemma_reviewer"]):::skipped
+    xba597cd142706396(["local_gemma_model"]):::skipped --> xeb04618c59839428(["gemma_reviewer"]):::skipped
+    xb8486f454537cac2(["primary_screening_output_type"]):::skipped --> x4979191191b66b4d["gemma_screen_primary"]:::dispatched
+    xeb04618c59839428(["gemma_reviewer"]):::skipped --> x4979191191b66b4d["gemma_screen_primary"]:::dispatched
+    xf9e4e0a68a12ee6d["primary_screening_query_title_abstract"]:::skipped --> x4979191191b66b4d["gemma_screen_primary"]:::dispatched
+    xfcab01b5b41dbe74(["covidence_key"]):::skipped --> xf9e4e0a68a12ee6d["primary_screening_query_title_abstract"]:::skipped
+    xcd279bd4533b2585(["study_abstract"]):::skipped --> xf9e4e0a68a12ee6d["primary_screening_query_title_abstract"]:::skipped
+    x46a9102d0a3e4577(["prompt_input_title_abstract_file"]):::skipped --> xf9e4e0a68a12ee6d["primary_screening_query_title_abstract"]:::skipped
+    x33433de04367a8ba(["study_title"]):::skipped --> xf9e4e0a68a12ee6d["primary_screening_query_title_abstract"]:::skipped
+    x2a97c968b8ca3977(["prompt_format_to_markdown_file"]):::skipped --> xc3ce991f2d75cf90(["prompt_format_to_markdown"]):::skipped
+    x684d13ac6215fbf1(["prompt_primary_screening_file"]):::skipped --> x9329ec468cc0b3fc(["prompt_primary_screening"]):::skipped
+    xc881b09182e4e5cb(["zotero_metadata"]):::skipped --> xcd279bd4533b2585(["study_abstract"]):::skipped
+    xc881b09182e4e5cb(["zotero_metadata"]):::skipped --> x33433de04367a8ba(["study_title"]):::skipped
+    xa124bafc59b5df01(["covidence_metadata"]):::skipped --> xc881b09182e4e5cb(["zotero_metadata"]):::skipped
+    xf40c7e36c6074661(["zotero_metadata_raw"]):::skipped --> xc881b09182e4e5cb(["zotero_metadata"]):::skipped
+    x8bf6d7e5bd42963e(["zotero_group_id"]):::skipped --> xf40c7e36c6074661(["zotero_metadata_raw"]):::skipped
+    xe674a073469a0f9c(["zotero_starting_points"]):::skipped --> xf40c7e36c6074661(["zotero_metadata_raw"]):::skipped
+    x84addbdd6320c328(["zotero_total"]):::completed --> xe674a073469a0f9c(["zotero_starting_points"]):::skipped
+    x8bf6d7e5bd42963e(["zotero_group_id"]):::skipped --> x84addbdd6320c328(["zotero_total"]):::completed
     x1a53107f15848636(["local_gemma_embedding_model"]):::skipped
   end
 ```
+
+To run the workflow, issue the following command in R from within the
+project directory
+
+``` r
+targets::tar_make()
+```
+
+or issue the following command in Terminal from within the project
+directory
+
+``` bash
+Rscript -e  "targets::tar_make()"
+```
+
+## Authors
+
+- [Dr Minh Cong
+  Tran](https://www.globalhealth.ox.ac.uk/our-researchers/minh-tran)
+- [Dr Ainura
+  Moldokmatova](https://www.tropicalmedicine.ox.ac.uk/team/ainura-moldokmatova)
+- [Dr Aisha
+  Adamu](https://www.tropicalmedicine.ox.ac.uk/team/aisha-adamu)
+- [Dr Parinda
+  Wattanasri](https://www.tropicalmedicine.ox.ac.uk/news/parinda-wattanasri-ihtm-2019-digital-vaccine-passports-in-thailand)
+- [Dr Chit Su
+  Tinn](https://www.globalhealth.ox.ac.uk/our-researchers/chit-su-tinn)
+- Dr Fona Qorina
+- [Dr Ernest Guevarra](https://ernest.guevarra.io)
+- [Dr Proochista
+  Ariana](https://www.ndm.ox.ac.uk/team/proochista-ariana)
+
+## License
+
+All code in this project is released under a
+[GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.en.html#license-text)
+license. All written text in this project is released under a
+[CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/deed.en)
+license. All data is released under a
+[CC0](https://creativecommons.org/public-domain/cc0/) license.
+
+## Citation
+
+If you use the code, text, and/or data provided in this repository in
+your work/research, please cite this repository using the suggested
+appropriate citation provided in
+[CITATION.cff](https://github.com/oxfordgha/atlas-stroke/blob/main/CITATION.cff).
+
+<br> <br>
