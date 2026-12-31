@@ -17,6 +17,7 @@ text](https://img.shields.io/badge/license_for_writing-CC_BY_4.0-blue)](https://
 data](https://img.shields.io/badge/license_for_data-CC0-blue)](https://creativecommons.org/public-domain/cc0/)
 [![data ingest
 workflow](https://github.com/oxfordgha/atlas-stroke/actions/workflows/data-ingest-workflow.yml/badge.svg)](https://github.com/oxfordgha/atlas-stroke/actions/workflows/data-ingest-workflow.yml)
+[![DOI](https://zenodo.org/badge/github/1290860125.svg)](https://doi.org/10.5281/zenodo.25775959)
 <!-- badges: end -->
 
 This repository is a

@@ -34,3 +34,6 @@ repository-code: https://github.com/oxfordgha/atlas-stroke
 license: GPL-3.0-or-later
 date-released: 2026-12-30
 version: 0.0.0.9000
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25775959
