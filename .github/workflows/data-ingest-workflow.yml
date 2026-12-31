@@ -11,6 +11,7 @@ jobs:
   data-ingest-workflow:
     runs-on: ubuntu-latest
     container: rocker/tidyverse:4.6.2
+    timeout-minutes: 90
     env:
       ZOTERO_API_KEY: ${{ secrets.ZOTERO_API_KEY }}
     steps:
