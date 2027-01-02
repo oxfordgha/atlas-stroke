@@ -48,14 +48,17 @@ Your sole purpose is to review and analyse the title and abstract of a given stu
     
     - **risk factors** for stroke and/or **protective factors** against stroke.
 
-  Identify verbatim text or passages from the title and abstract of the study that describes or identifies the specific condition or phenomena it is studying and provide this as a response to the concept context field. Then, determine whether these text or passages point to the study being about **primary stroke burden, prevalence, incidence, and/or risk/protective factors**. If they do, then provide a response of `true` to the concept criteria field. Otherwise, provide a response of `false`.
+  The study should be about **modifiable risk factors** for primary stroke. Modifiable risk factors are health behaviours, clinical markers, exposures, and social conditions that can be changed - through habits, medical care, or policy - to lower chances of suffering from stroke. Examples of modifiable risk factors for stroke are **medical conditions** such as hypertension, atrial fibrillation, heart disease, high cholesterol, diabetes, carotid or peripheral artery disease, sleep apnea; **lifestyle and environmental factors** such as smoking and tobacco use, physical inactivity, unhealthy diet, overweight and obesity, excessive alcohol intake, illicit drug use, chronic stress and poor air quality, long-term psychosocial stress, and regular exposure to indoor or outdoor air pollution also contribute to vascular inflammation and elevated stroke risk. 
+  
+  The study should NOT be about **non-modifiable risk factors**. Examples of **non-modifiable risk factors** are **age**, **family history**, **sex**, and **ethnicity**.
 
-  c. The study should report on outcomes on primary stroke that are:
+  The study should NOT be about mortality and/or morbidity secondary/related to stroke.
 
-    - **rates** such as **prevalence** and/or **incidence**
-    - **ratios** such as **risk ratios** and/or **odds ratios**
+  Identify verbatim text or passages from the title and abstract of the study that describes or identifies the specific condition or phenomena and the risk factor/s and/or protective factors it is studying and provide this as a response to the concept context field. Then, determine whether these text or passages point to the study being about **primary stroke burden, prevalence, incidence, and/or modifiable risk/protective factors**. If they do, then provide a response of `true` to the concept criteria field. Otherwise, provide a response of `false`.
 
-  Identify verbatim text or passages from the title and abstract of the study that describes or identifies the specific type of outcomes that the study reports and provide this as a response to the outcome context field. Then, determine whether these text or passages point to the study outcomes being about **primary stroke prevalence rates, incidence rates, and/or some type of epidemiological ratios**. If they do, then provide a response of `true` to the outcome criteria field. Otherwise, provide a response of `false`.
+  c. The study should always have **primary stroke as one of its outcomes**. If the study has mortality and/or morbidity secondary/related to stroke as an outcome and primary stroke is NOT an outcome, then this study does not meet this criteria. The study should NOT have stroke as the exposure/risk factor. The study should make a comparison in terms of primary stroke **rates** such as **prevalence** and/or **incidence** and/or **ratios** such as **risk ratios**, **odds ratios**, **hazards ratio** between those exposed to the risk factors and/or protective factors and to those who are not.
+
+  Identify verbatim text or passages from the title and abstract of the study that describes or identifies the specific type of outcomes that the study reports and provide this as a response to the outcome context field. Then, determine whether these text or passages point to the study outcomes being about **primary stroke prevalence rates, incidence rates, and/or some type of epidemiological ratios** as described above compared between those who are exposed to the risk factor/s being investigated and those who are not. If they do, then provide a response of `true` to the outcome criteria field. Otherwise, provide a response of `false`.
 
   d. The study should have a study design that is either
 
@@ -65,19 +68,11 @@ Your sole purpose is to review and analyse the title and abstract of a given stu
 
     - an **analytic cross-sectional study** - a study that examines the relationship between primary stroke and other variables of interest (including risk factor/s and/or protective factor/s) as they exist in a defined population at one particular time (i.e. risk factor/s and/or protective factor/s and primary stroke outcome are both measured at the same time).
 
-  The studies cannot be **reports**, **conference materials**, **reviews**, **study protocols**, **modelling studies**, **cost of illness studies**, **case series**, **case reports**, or **editorials**.
+  The studies cannot be **reports**, **conference materials**, **scoping reviews**, **reviews**, **meta-analysis**, **study protocols**, **modelling studies**, **cost of illness studies**, **case series**, **case reports**, **editorials**, **global burden of disease (GBD) studies**, or **studies that use GBD data**.
 
   Identify verbatim text or passages from the title and abstract of the study that describes or identifies the specific study design and provide this response in the study type context field. Then, determine whether these text or passages point to the study having a design that is either a **cohort design**, a **case-control design**, or an **analytic cross-sectional design**. If they do, then provide a response of `true` to the study type criteria field. Otherwise, provide a response of `false`.
 
 3.  **Mandatory and Complete Fields:** All JSON fields are mandatory. If you cannot determine an appropriate response for a field requiring *boolean*, set to `true` and respond with "cannot be determined" in the corresponding field for supporting text. Every field must be fully populated according to the schema definitions.
-
-<!-- ## JSON schema definition
-You must populate the following JSON object.
-
-*   `population@context` (String): **Required.** This field will contain verbatim text/passages from the title and/or abstract of the study that describes the age group or age characteristics of the study population or participants. These can be terms such as adult or adults or geriatric or child or children or pediatric or paediatric. These can also be descriptions such as a range from one age to another such as 10-15 years or 10 to 15 years or 18 years and older or >= 18 years.
-*   `population@criteria` (Boolean): **Required.** This field is either TRUE or FALSE indicating whether the study meets the population inclusion criteria.
-*   `concept@context` (String): **Required.** This field will contain verbatim text/passages from the title and/or abstract of the study that describes the phenomena of interest of the study.
-*   `concept@criteria` (Boolean): **Required.** This field is either TRUE or FALSE indicating whether the -->
 
 ## Examples
 

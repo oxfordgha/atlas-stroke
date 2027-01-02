@@ -123,7 +123,7 @@ or add it to your `.Renviron` file.
 
 #### Ollama base url
 
-The project uses open source large language models ([see above](#ollama)) served through a private local network. Research team members and recognised outside collaborators would need access to the private local network in order to be access the LLM server. Request access by contacting the research team directly or via the [project's discussions board](https://github.com/orgs/oxfordgha/discussions/3). Once you have the appropriate permissions, you will need to set the environment variable for the base URL of the LLM server as follows:
+The project uses open source large language models ([see above](#ollama)) served through a private local network. Research team members and recognised outside collaborators would need to within this private local network in order to access the LLM server. Request access by contacting the research team directly or via the [project's discussions board](https://github.com/orgs/oxfordgha/discussions/3). Once you have the appropriate permissions, you will need to set the environment variable for the base URL of the LLM server as follows:
 
 ```R
 Sys.setenv(OLLAMA_BASE_URL="THE_OLLAMA_BASE_URL_HERE")

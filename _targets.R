@@ -6,6 +6,13 @@ suppressPackageStartupMessages(source("packages.R"))
 for (f in list.files(here::here("R"), full.names = TRUE)) source (f)
 
 
+## Set build options ----
+
+tar_option_set(
+  garbage_collection = 10
+)
+
+
 ## LLM targets ----
 llm_targets <- tar_plan(
   ### Local gemma model for vision and thinking ----
@@ -190,6 +197,12 @@ screening_targets <- tar_plan(
     ),
     pattern = map(primary_screening_query_title_abstract)
   )
+)
+
+
+## RAG targets ----
+rag_targets <- tar_plan(
+  
 )
 
 
