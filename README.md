@@ -202,9 +202,9 @@ or add it to your `.Renviron` file.
 
 The project uses open source large language models ([see
 above](#ollama)) served through a private local network. Research team
-members and recognised outside collaborators would need access to the
-private local network in order to be access the LLM server. Request
-access by contacting the research team directly or via the [project’s
+members and recognised outside collaborators would need to within this
+private local network in order to access the LLM server. Request access
+by contacting the research team directly or via the [project’s
 discussions board](https://github.com/orgs/oxfordgha/discussions/3).
 Once you have the appropriate permissions, you will need to set the
 environment variable for the base URL of the LLM server as follows:
@@ -264,7 +264,7 @@ graph LR
     xcd279bd4533b2585(["study_abstract"]):::skipped --> xf9e4e0a68a12ee6d["primary_screening_query_title_abstract"]:::skipped
     x46a9102d0a3e4577(["prompt_input_title_abstract_file"]):::skipped --> xf9e4e0a68a12ee6d["primary_screening_query_title_abstract"]:::skipped
     x33433de04367a8ba(["study_title"]):::skipped --> xf9e4e0a68a12ee6d["primary_screening_query_title_abstract"]:::skipped
-    x2a97c968b8ca3977(["prompt_format_to_markdown_file"]):::skipped --> xc3ce991f2d75cf90(["prompt_format_to_markdown"]):::skipped
+    x2a97c968b8ca3977(["prompt_format_to_markdown_file"]):::queued --> xc3ce991f2d75cf90(["prompt_format_to_markdown"]):::queued
     x684d13ac6215fbf1(["prompt_primary_screening_file"]):::skipped --> x9329ec468cc0b3fc(["prompt_primary_screening"]):::skipped
     xc881b09182e4e5cb(["zotero_metadata"]):::skipped --> xcd279bd4533b2585(["study_abstract"]):::skipped
     xc881b09182e4e5cb(["zotero_metadata"]):::skipped --> x33433de04367a8ba(["study_title"]):::skipped
@@ -274,7 +274,7 @@ graph LR
     xe674a073469a0f9c(["zotero_starting_points"]):::skipped --> xf40c7e36c6074661(["zotero_metadata_raw"]):::skipped
     x84addbdd6320c328(["zotero_total"]):::completed --> xe674a073469a0f9c(["zotero_starting_points"]):::skipped
     x8bf6d7e5bd42963e(["zotero_group_id"]):::skipped --> x84addbdd6320c328(["zotero_total"]):::completed
-    x1a53107f15848636(["local_gemma_embedding_model"]):::skipped
+    x1a53107f15848636(["local_gemma_embedding_model"]):::queued
   end
 ```
 
